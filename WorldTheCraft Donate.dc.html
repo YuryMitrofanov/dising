@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: oklch(0.19 0.012 150); font-family: Rubik, sans-serif; color: oklch(0.94 0.008 150); -webkit-font-smoothing: antialiased; }
+  a { color: oklch(0.78 0.15 88); text-decoration: none; }
+  a:hover { color: oklch(0.88 0.15 88); }
+  input { font-family: inherit; }
+  ::selection { background: oklch(0.68 0.17 145); color: oklch(0.16 0.02 150); }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:
+   radial-gradient(1200px 500px at 80% -10%, oklch(0.3 0.06 145 / 0.55), transparent 70%),
+   radial-gradient(900px 400px at 5% 10%, oklch(0.3 0.05 260 / 0.35), transparent 70%),
+   oklch(0.19 0.012 150);">
+
+  <header style="display:flex; align-items:center; gap:32px; padding:20px 48px; border-bottom:4px solid oklch(0.28 0.02 150); background:oklch(0.21 0.014 150 / 0.85); position:sticky; top:0; z-index:20; backdrop-filter:blur(6px)">
+    <div style="display:flex; align-items:center; gap:14px">
+      <div style="display:grid; grid-template-columns:repeat(2,14px); grid-template-rows:repeat(2,14px); gap:2px; box-shadow:4px 4px 0 oklch(0.16 0.02 150)">
+        <div style="background:oklch(0.68 0.17 145)"></div>
+        <div style="background:oklch(0.58 0.14 145)"></div>
+        <div style="background:oklch(0.45 0.07 60)"></div>
+        <div style="background:oklch(0.38 0.06 60)"></div>
+      </div>
+      <div style="line-height:1.05">
+        <div style="font-weight:900; font-size:20px; letter-spacing:-0.5px">WORLD<span style="color:oklch(0.68 0.17 145)">THE</span>CRAFT</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; color:oklch(0.62 0.02 150)">DONATE STORE</div>
+      </div>
+    </div>
+
+    <nav style="display:flex; gap:26px; margin-left:20px; font-size:14px; font-weight:500; color:oklch(0.78 0.01 150)">
+      <a href="#store" style="color:inherit">Магазин</a>
+      <a href="#top" style="color:inherit">Топ донатеров</a>
+      <a href="#faq" style="color:inherit">Вопросы</a>
+    </nav>
+
+    <div style="margin-left:auto; display:flex; align-items:center; gap:16px">
+      <div style="display:flex; align-items:center; gap:8px; padding:9px 14px; background:oklch(0.24 0.02 150); border:2px solid oklch(0.32 0.03 150); font-family:'JetBrains Mono',monospace; font-size:13px">
+        <div style="width:8px; height:8px; background:oklch(0.72 0.19 145); animation:pulseDot 2s ease-in-out infinite"></div>
+        <span style="color:oklch(0.72 0.19 145); font-weight:700">1 284</span>
+        <span style="color:oklch(0.6 0.01 150)">/ 3000 онлайн</span>
+      </div>
+      <button onClick="{{ copyIp }}" style="display:flex; align-items:center; gap:10px; padding:11px 16px; background:oklch(0.68 0.17 145); color:oklch(0.16 0.03 150); border:none; border-bottom:4px solid oklch(0.5 0.14 145); font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; cursor:pointer" style-hover="background:oklch(0.74 0.18 145)">
+        mc.worldthecraft.ru
+        <span style="font-family:Rubik,sans-serif; font-size:11px; padding:2px 6px; background:oklch(0.16 0.03 150 / 0.2)">{{ copyLabel }}</span>
+      </button>
+    </div>
+  </header>
+
+  <section style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; padding:80px 48px 64px; max-width:1440px; margin:0 auto">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:10px; padding:7px 12px; background:oklch(0.28 0.05 88 / 0.35); border:2px solid oklch(0.5 0.11 88); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; color:oklch(0.84 0.14 88); margin-bottom:26px">
+        <div style="width:7px; height:7px; background:oklch(0.8 0.16 88)"></div>
+        СКИДКА 30% ДО КОНЦА НЕДЕЛИ
+      </div>
+      <h1 style="margin:0 0 22px; font-size:64px; line-height:1.02; font-weight:900; letter-spacing:-2.5px; text-wrap:balance">
+        Поддержи сервер —<br />
+        <span style="color:oklch(0.72 0.19 145)">получи привилегии</span>
+      </h1>
+      <p style="margin:0 0 34px; font-size:18px; line-height:1.55; color:oklch(0.76 0.012 150); max-width:520px; text-wrap:pretty">
+        Приваты, полёт, кейсы, доступ к закрытым мирам и косметика. Всё зачисляется автоматически в течение 30 секунд после оплаты.
+      </p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="#store" style="padding:17px 30px; background:oklch(0.72 0.19 145); color:oklch(0.16 0.03 150); border-bottom:5px solid oklch(0.52 0.15 145); font-weight:700; font-size:16px" style-hover="background:oklch(0.78 0.19 145)">Выбрать привилегию</a>
+        <a href="#faq" style="padding:17px 30px; background:oklch(0.25 0.02 150); color:oklch(0.9 0.01 150); border:2px solid oklch(0.36 0.03 150); border-bottom-width:5px; font-weight:700; font-size:16px" style-hover="background:oklch(0.29 0.025 150)">Как это работает</a>
+      </div>
+      <div style="display:flex; gap:40px; margin-top:44px; font-family:'JetBrains Mono',monospace">
+        <div>
+          <div style="font-size:26px; font-weight:700; color:oklch(0.94 0.01 150)">4 года</div>
+          <div style="font-size:11px; letter-spacing:1px; color:oklch(0.6 0.01 150); margin-top:4px">БЕЗ ВАЙПОВ</div>
+        </div>
+        <div>
+          <div style="font-size:26px; font-weight:700; color:oklch(0.94 0.01 150)">18 400+</div>
+          <div style="font-size:11px; letter-spacing:1px; color:oklch(0.6 0.01 150); margin-top:4px">ИГРОКОВ</div>
+        </div>
+        <div>
+          <div style="font-size:26px; font-weight:700; color:oklch(0.94 0.01 150)">30 сек</div>
+          <div style="font-size:11px; letter-spacing:1px; color:oklch(0.6 0.01 150); margin-top:4px">ВЫДАЧА</div>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ showGoal }}" hint-placeholder-val="{{ true }}">
+      <div style="background:oklch(0.23 0.016 150); border:4px solid oklch(0.31 0.025 150); box-shadow:12px 12px 0 oklch(0.16 0.015 150 / 0.6); animation:floaty 7s ease-in-out infinite">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:oklch(0.27 0.02 150); border-bottom:4px solid oklch(0.31 0.025 150)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1.5px; color:oklch(0.75 0.01 150)">СБОР НА СЕНТЯБРЬ</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:oklch(0.72 0.19 145); font-weight:700">{{ goalPercent }}%</div>
+        </div>
+        <div style="padding:24px 20px">
+          <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:16px">
+            <span style="font-size:36px; font-weight:900; letter-spacing:-1px">{{ raisedLabel }}</span>
+            <span style="font-size:16px; color:oklch(0.62 0.01 150)">из {{ goalLabel }} ₽</span>
+          </div>
+          <div style="display:flex; gap:3px; height:22px; margin-bottom:10px">
+            <sc-for list="{{ goalBlocks }}" as="block" hint-placeholder-count="20">
+              <div style="flex:1; background:{{ block.color }}"></div>
+            </sc-for>
+          </div>
+          <p style="margin:0 0 22px; font-size:13px; line-height:1.5; color:oklch(0.68 0.01 150)">Идёт на оплату двух выделенных серверов, античит и новую карту ивентов.</p>
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <sc-for list="{{ recentDonations }}" as="d" hint-placeholder-count="3">
+              <div style="display:flex; align-items:center; gap:12px; padding:10px 12px; background:oklch(0.2 0.014 150); border-left:4px solid oklch(0.68 0.17 145)">
+                <div style="width:26px; height:26px; background:{{ d.skin }}"></div>
+                <div style="font-weight:700; font-size:14px">{{ d.nick }}</div>
+                <div style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:13px; color:oklch(0.82 0.14 88)">{{ d.amount }} ₽</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="store" style="padding:24px 48px 90px; max-width:1440px; margin:0 auto">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:28px">
+      <div>
+        <h2 style="margin:0 0 8px; font-size:38px; font-weight:900; letter-spacing:-1.2px">Магазин</h2>
+        <p style="margin:0; color:oklch(0.7 0.012 150); font-size:15px">Выбери товар, укажи ник — и всё придёт в игру автоматически.</p>
+      </div>
+      <div style="display:flex; gap:4px; background:oklch(0.23 0.016 150); border:3px solid oklch(0.31 0.025 150); padding:4px">
+        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+          <button onClick="{{ tab.select }}" style="padding:12px 22px; border:none; cursor:pointer; font-family:Rubik,sans-serif; font-weight:700; font-size:14px; background:{{ tab.bg }}; color:{{ tab.fg }}">{{ tab.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 372px; gap:28px; align-items:start">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(266px,1fr)); gap:20px">
+        <sc-for list="{{ items }}" as="item" hint-placeholder-count="4">
+          <div onClick="{{ item.select }}" style="cursor:pointer; background:oklch(0.23 0.016 150); border:4px solid {{ item.stroke }}; box-shadow:8px 8px 0 oklch(0.16 0.015 150 / 0.55); display:flex; flex-direction:column" style-hover="transform:translateY(-4px)">
+            <div style="height:96px; background:{{ item.tint }}; border-bottom:4px solid {{ item.stroke }}; position:relative; display:flex; align-items:center; justify-content:center">
+              <div style="display:grid; grid-template-columns:repeat(3,18px); grid-template-rows:repeat(3,18px); gap:3px; opacity:0.9">
+                <sc-for list="{{ item.blocks }}" as="b" hint-placeholder-count="9">
+                  <div style="background:{{ b.color }}"></div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; top:0; right:0; padding:5px 10px; background:oklch(0.8 0.16 88); color:oklch(0.18 0.03 88); font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:1px">{{ item.badge }}</div>
+              </sc-if>
+            </div>
+            <div style="padding:18px 18px 20px; display:flex; flex-direction:column; flex:1">
+              <div style="font-size:20px; font-weight:900; letter-spacing:-0.4px; margin-bottom:12px; color:{{ item.stroke }}">{{ item.name }}</div>
+              <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:18px">
+                <sc-for list="{{ item.features }}" as="f" hint-placeholder-count="4">
+                  <div style="display:flex; gap:9px; align-items:flex-start; font-size:13px; line-height:1.4; color:oklch(0.78 0.012 150)">
+                    <div style="width:7px; height:7px; margin-top:5px; flex:none; background:oklch(0.68 0.17 145)"></div>
+                    {{ f.text }}
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:auto; display:flex; align-items:baseline; gap:10px">
+                <div style="font-size:26px; font-weight:900; letter-spacing:-1px">{{ item.priceLabel }} ₽</div>
+                <sc-if value="{{ item.oldPrice }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:15px; color:oklch(0.55 0.01 150); text-decoration:line-through">{{ item.oldPrice }} ₽</div>
+                </sc-if>
+              </div>
+              <div style="margin-top:14px; padding:12px; text-align:center; font-weight:700; font-size:14px; background:{{ item.btnBg }}; color:{{ item.btnFg }}">{{ item.btnLabel }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="position:sticky; top:110px; background:oklch(0.23 0.016 150); border:4px solid oklch(0.31 0.025 150); box-shadow:10px 10px 0 oklch(0.16 0.015 150 / 0.6)">
+        <div style="padding:16px 20px; background:oklch(0.27 0.02 150); border-bottom:4px solid oklch(0.31 0.025 150); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1.5px; color:oklch(0.78 0.01 150)">ОФОРМЛЕНИЕ</div>
+        <div style="padding:22px 20px">
+          <label style="display:block; font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:1px; color:oklch(0.64 0.01 150); margin-bottom:8px">НИК В ИГРЕ</label>
+          <input value="{{ nick }}" onChange="{{ setNick }}" placeholder="Steve_2026" style="width:100%; padding:14px; background:oklch(0.19 0.014 150); border:3px solid oklch(0.34 0.03 150); color:oklch(0.95 0.01 150); font-size:15px; font-weight:500; outline:none" style-focus="border-color:oklch(0.68 0.17 145)" />
+          <div style="margin-top:8px; font-size:12px; color:{{ nickHintColor }}">{{ nickHint }}</div>
+
+          <div style="height:2px; background:oklch(0.3 0.025 150); margin:22px 0"></div>
+
+          <div style="font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:1px; color:oklch(0.64 0.01 150); margin-bottom:10px">ТОВАР</div>
+          <div style="display:flex; align-items:center; gap:12px; padding:12px; background:oklch(0.2 0.014 150); border-left:4px solid {{ selectedStroke }}">
+            <div style="font-weight:700; font-size:15px">{{ selectedName }}</div>
+            <div style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:14px; color:oklch(0.82 0.14 88)">{{ selectedPriceLabel }}</div>
+          </div>
+
+          <sc-if value="{{ showQty }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:12px; margin-top:14px">
+              <button onClick="{{ dec }}" style="width:42px; height:42px; background:oklch(0.28 0.02 150); border:3px solid oklch(0.36 0.03 150); color:oklch(0.92 0.01 150); font-size:20px; font-weight:700; cursor:pointer">−</button>
+              <div style="flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700">×{{ qty }}</div>
+              <button onClick="{{ inc }}" style="width:42px; height:42px; background:oklch(0.28 0.02 150); border:3px solid oklch(0.36 0.03 150); color:oklch(0.92 0.01 150); font-size:20px; font-weight:700; cursor:pointer">+</button>
+            </div>
+          </sc-if>
+
+          <div style="height:2px; background:oklch(0.3 0.025 150); margin:22px 0"></div>
+
+          <div style="font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:1px; color:oklch(0.64 0.01 150); margin-bottom:10px">СПОСОБ ОПЛАТЫ</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4">
+              <button onClick="{{ m.select }}" style="padding:13px 10px; cursor:pointer; text-align:left; background:{{ m.bg }}; border:3px solid {{ m.stroke }}; color:oklch(0.92 0.01 150); font-family:Rubik,sans-serif">
+                <div style="font-size:13px; font-weight:700">{{ m.label }}</div>
+                <div style="font-size:11px; color:oklch(0.64 0.01 150); margin-top:2px">{{ m.note }}</div>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:flex; align-items:baseline; justify-content:space-between; margin:24px 0 14px">
+            <span style="font-size:14px; color:oklch(0.7 0.012 150)">К оплате</span>
+            <span style="font-size:32px; font-weight:900; letter-spacing:-1px">{{ totalLabel }} ₽</span>
+          </div>
+          <button onClick="{{ pay }}" style="width:100%; padding:18px; background:oklch(0.72 0.19 145); color:oklch(0.15 0.03 150); border:none; border-bottom:5px solid oklch(0.5 0.15 145); font-family:Rubik,sans-serif; font-size:16px; font-weight:900; cursor:pointer" style-hover="background:oklch(0.78 0.19 145)">{{ payLabel }}</button>
+          <p style="margin:14px 0 0; font-size:11px; line-height:1.5; color:oklch(0.58 0.01 150)">Оплачивая, вы соглашаетесь с <a href="#faq">правилами</a>. Возврат средств не производится.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showTop }}" hint-placeholder-val="{{ true }}">
+    <section id="top" style="padding:0 48px 90px; max-width:1440px; margin:0 auto">
+      <div style="background:oklch(0.22 0.015 150); border:4px solid oklch(0.31 0.025 150); padding:34px 36px">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:26px">
+          <h2 style="margin:0; font-size:32px; font-weight:900; letter-spacing:-1px">Топ донатеров месяца</h2>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:oklch(0.62 0.01 150)">ОБНОВЛЕНО 28.08.2026</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <sc-for list="{{ topDonators }}" as="d" hint-placeholder-count="5">
+            <div style="display:grid; grid-template-columns:52px 34px 1fr auto auto; gap:18px; align-items:center; padding:14px 18px; background:oklch(0.19 0.014 150); border-left:5px solid {{ d.accent }}">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; color:{{ d.accent }}">{{ d.place }}</div>
+              <div style="width:30px; height:30px; background:{{ d.skin }}"></div>
+              <div style="font-weight:700; font-size:16px">{{ d.nick }}</div>
+              <div style="font-size:13px; padding:5px 10px; background:oklch(0.26 0.02 150); color:oklch(0.8 0.012 150)">{{ d.rank }}</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700; color:oklch(0.84 0.14 88); min-width:100px; text-align:right">{{ d.total }} ₽</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="faq" style="padding:0 48px 100px; max-width:1440px; margin:0 auto">
+    <h2 style="margin:0 0 26px; font-size:32px; font-weight:900; letter-spacing:-1px">Частые вопросы</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px">
+      <sc-for list="{{ faq }}" as="q" hint-placeholder-count="4">
+        <div style="background:oklch(0.22 0.015 150); border:3px solid oklch(0.3 0.025 150); padding:22px 24px">
+          <div style="font-size:17px; font-weight:700; margin-bottom:10px">{{ q.q }}</div>
+          <p style="margin:0; font-size:14px; line-height:1.6; color:oklch(0.74 0.012 150); text-wrap:pretty">{{ q.a }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="border-top:4px solid oklch(0.28 0.02 150); background:oklch(0.21 0.014 150); padding:36px 48px">
+    <div style="max-width:1440px; margin:0 auto; display:flex; gap:32px; flex-wrap:wrap; align-items:center">
+      <div style="font-weight:900; font-size:16px">WORLD<span style="color:oklch(0.68 0.17 145)">THE</span>CRAFT</div>
+      <div style="display:flex; gap:22px; font-size:14px; color:oklch(0.72 0.012 150)">
+        <a href="#store" style="color:inherit">Магазин</a>
+        <a href="#faq" style="color:inherit">Правила</a>
+        <a href="#top" style="color:inherit">Discord</a>
+        <a href="#top" style="color:inherit">Telegram</a>
+      </div>
+      <div style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:oklch(0.55 0.01 150)">© 2026 WorldTheCraft · не связан с Mojang AB</div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Привилегии&quot;,&quot;Кейсы&quot;,&quot;Монеты&quot;],&quot;default&quot;:&quot;Монеты&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showGoalPanel&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showTopDonators&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;monthlyGoal&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:60000,&quot;min&quot;:10000,&quot;max&quot;:200000,&quot;step&quot;:5000,&quot;unit&quot;:&quot;₽&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: props.defaultTab || "Привилегии", sel: "premium", nick: "", qty: 1, method: "card", copied: false, paid: false };
+  }
+
+  data() {
+    const g = "oklch(0.68 0.17 145)", gold = "oklch(0.8 0.16 88)", cy = "oklch(0.72 0.13 220)", pu = "oklch(0.7 0.15 305)", st = "oklch(0.55 0.02 150)";
+    const bl = (c) => [c[0],c[1],c[0],c[1],c[2],c[1],c[0],c[1],c[0]].map((x) => ({ color: x }));
+    return {
+      "Привилегии": [
+        { id:"vip", name:"VIP", price:149, oldPrice:213, stroke:g, tint:"oklch(0.3 0.05 145)", blocks:bl(["oklch(0.6 0.14 145)","oklch(0.5 0.11 145)","oklch(0.75 0.18 145)"]),
+          features:["Цветной ник в чате","2 привата по 100×100","Кит VIP раз в 12 часов","/feed и /heal"] },
+        { id:"premium", name:"PREMIUM", price:399, oldPrice:570, badge:"ХИТ", stroke:gold, tint:"oklch(0.34 0.07 88)", blocks:bl(["oklch(0.72 0.13 88)","oklch(0.58 0.11 88)","oklch(0.88 0.16 88)"]),
+          features:["Всё из VIP","Полёт в мире ресурсов","5 приватов по 200×200","Доступ к /ec и /workbench","Вход на полный сервер"] },
+        { id:"deluxe", name:"DELUXE", price:799, oldPrice:1141, stroke:cy, tint:"oklch(0.32 0.06 220)", blocks:bl(["oklch(0.64 0.11 220)","oklch(0.52 0.09 220)","oklch(0.82 0.14 220)"]),
+          features:["Всё из PREMIUM","Полёт на спавне и в шахте","Личный варп для друзей","Кейс DELUXE раз в сутки","Смена ника раз в неделю"] },
+        { id:"legend", name:"LEGEND", price:1590, stroke:pu, tint:"oklch(0.3 0.07 305)", blocks:bl(["oklch(0.62 0.12 305)","oklch(0.5 0.1 305)","oklch(0.8 0.15 305)"]),
+          features:["Всё из DELUXE","Префикс на выбор","Приватный мир 500×500","Питомцы и косметика","Приоритет в тикетах 24/7"] }
+      ],
+      "Кейсы": [
+        { id:"case-ore", name:"РУДНЫЙ КЕЙС", price:79, stroke:cy, tint:"oklch(0.3 0.05 220)", blocks:bl(["oklch(0.6 0.09 220)","oklch(0.45 0.06 220)","oklch(0.85 0.05 220)"]),
+          features:["8× алмазные блоки","Незеритовый слиток — шанс 12%","Зачарованные книги","Открытие сразу в инвентаре"] },
+        { id:"case-legend", name:"КЕЙС ЛЕГЕНД", price:249, badge:"ТОП", stroke:gold, tint:"oklch(0.34 0.07 88)", blocks:bl(["oklch(0.72 0.13 88)","oklch(0.56 0.1 88)","oklch(0.9 0.16 88)"]),
+          features:["Незеритовый набор брони","Элитра + фейерверки","Шанс на VIP на 7 дней","3 случайных питомца"] },
+        { id:"case-farm", name:"ФЕРМЕРСКИЙ КЕЙС", price:59, stroke:g, tint:"oklch(0.3 0.05 145)", blocks:bl(["oklch(0.6 0.14 145)","oklch(0.48 0.1 145)","oklch(0.78 0.17 145)"]),
+          features:["Спавнеры животных","Костная мука ×64","Автофермерский кит","Семена всех культур"] },
+        { id:"case-key", name:"5 КЛЮЧЕЙ", price:299, stroke:pu, tint:"oklch(0.3 0.07 305)", blocks:bl(["oklch(0.62 0.12 305)","oklch(0.48 0.09 305)","oklch(0.82 0.15 305)"]),
+          features:["Любые кейсы на выбор","Экономия 25%","Не сгорают со временем","Можно передавать друзьям"] }
+      ],
+      "Монеты": [
+        { id:"coin-500", name:"500 МОНЕТ", price:99, stroke:gold, tint:"oklch(0.34 0.07 88)", blocks:bl(["oklch(0.74 0.14 88)","oklch(0.58 0.1 88)","oklch(0.9 0.16 88)"]),
+          features:["Внутренняя валюта сервера","Покупка у игроков на аукционе","Аренда варпов"] },
+        { id:"coin-2000", name:"2 000 МОНЕТ", price:349, badge:"+15%", stroke:gold, tint:"oklch(0.36 0.08 88)", blocks:bl(["oklch(0.76 0.15 88)","oklch(0.6 0.11 88)","oklch(0.92 0.16 88)"]),
+          features:["Бонус +300 монет","Скидка на кейсы 10%","Мгновенное зачисление"] },
+        { id:"coin-6000", name:"6 000 МОНЕТ", price:899, badge:"+25%", stroke:st, tint:"oklch(0.3 0.02 150)", blocks:bl(["oklch(0.6 0.02 150)","oklch(0.46 0.02 150)","oklch(0.86 0.02 150)"]),
+          features:["Бонус +1 500 монет","Скидка на кейсы 15%","Именная запись в топе"] },
+        { id:"coin-15000", name:"15 000 МОНЕТ", price:1990, stroke:pu, tint:"oklch(0.3 0.07 305)", blocks:bl(["oklch(0.64 0.12 305)","oklch(0.5 0.09 305)","oklch(0.84 0.15 305)"]),
+          features:["Бонус +5 000 монет","Скидка на кейсы 20%","DELUXE на 14 дней в подарок"] }
+      ]
+    };
+  }
+
+  fmt(n) { return n.toLocaleString("ru-RU"); }
+
+  renderVals() {
+    const data = this.data();
+    const tabNames = Object.keys(data);
+    const list = data[this.state.tab] || [];
+    const all = tabNames.reduce((a, k) => a.concat(data[k]), []);
+    const sel = all.find((i) => i.id === this.state.sel) || list[0];
+    const isCoins = this.state.tab === "Монеты";
+    const qty = isCoins ? this.state.qty : 1;
+    const total = sel ? sel.price * qty : 0;
+    const raised = 41800, goal = this.props.monthlyGoal || 60000;
+    const pct = Math.round((raised / goal) * 100);
+    const nickOk = this.state.nick.trim().length >= 3;
+
+    return {
+      showGoal: this.props.showGoalPanel !== false,
+      showTop: this.props.showTopDonators !== false,
+      copyLabel: this.state.copied ? "СКОПИРОВАНО" : "КОПИРОВАТЬ",
+      copyIp: () => { navigator.clipboard && navigator.clipboard.writeText("mc.worldthecraft.ru"); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); },
+
+      goalPercent: pct, raisedLabel: this.fmt(raised) + " ₽", goalLabel: this.fmt(goal),
+      goalBlocks: Array.from({ length: 24 }, (_, i) => ({ color: i < Math.round(pct / 100 * 24) ? "oklch(0.72 0.19 145)" : "oklch(0.28 0.02 150)" })),
+      recentDonations: [
+        { nick: "xNether_Kingx", amount: "1 590", skin: "oklch(0.6 0.12 305)" },
+        { nick: "AlyonaCraft", amount: "399", skin: "oklch(0.7 0.13 88)" },
+        { nick: "Grishka_2012", amount: "149", skin: "oklch(0.6 0.11 220)" }
+      ],
+
+      tabs: tabNames.map((t) => ({
+        label: t, select: () => this.setState({ tab: t, qty: 1, sel: data[t][t === "Привилегии" ? 1 : 0].id }),
+        bg: t === this.state.tab ? "oklch(0.72 0.19 145)" : "transparent",
+        fg: t === this.state.tab ? "oklch(0.16 0.03 150)" : "oklch(0.78 0.012 150)"
+      })),
+
+      items: list.map((i) => {
+        const active = i.id === this.state.sel;
+        return {
+          name: i.name, badge: i.badge || "", blocks: i.blocks, tint: i.tint,
+          features: i.features.map((t) => ({ text: t })),
+          priceLabel: this.fmt(i.price), oldPrice: i.oldPrice ? this.fmt(i.oldPrice) : "",
+          stroke: active ? i.stroke : "oklch(0.31 0.025 150)",
+          btnBg: active ? i.stroke : "oklch(0.27 0.02 150)",
+          btnFg: active ? "oklch(0.16 0.02 150)" : "oklch(0.86 0.012 150)",
+          btnLabel: active ? "ВЫБРАНО ✓" : "Выбрать",
+          select: () => this.setState({ sel: i.id, paid: false })
+        };
+      }),
+
+      nick: this.state.nick,
+      setNick: (e) => this.setState({ nick: e.target.value }),
+      nickHint: this.state.nick.length === 0 ? "Точно как в игре, с учётом регистра" : nickOk ? "Ник найден на сервере" : "Минимум 3 символа",
+      nickHintColor: this.state.nick.length === 0 ? "oklch(0.58 0.01 150)" : nickOk ? "oklch(0.72 0.19 145)" : "oklch(0.7 0.16 30)",
+
+      selectedName: sel ? sel.name : "—",
+      selectedStroke: sel ? sel.stroke : "oklch(0.4 0.02 150)",
+      selectedPriceLabel: sel ? this.fmt(sel.price) + " ₽" : "0 ₽",
+      showQty: isCoins, qty,
+      inc: () => this.setState((s) => ({ qty: Math.min(10, s.qty + 1) })),
+      dec: () => this.setState((s) => ({ qty: Math.max(1, s.qty - 1) })),
+
+      methods: [
+        { id: "card", label: "Карта", note: "Visa / MIR" },
+        { id: "sbp", label: "СБП", note: "по QR-коду" },
+        { id: "wallet", label: "Кошелёк", note: "ЮMoney" },
+        { id: "crypto", label: "Крипта", note: "USDT / BTC" }
+      ].map((m) => ({
+        label: m.label, note: m.note, select: () => this.setState({ method: m.id }),
+        bg: this.state.method === m.id ? "oklch(0.28 0.05 145)" : "oklch(0.2 0.014 150)",
+        stroke: this.state.method === m.id ? "oklch(0.68 0.17 145)" : "oklch(0.3 0.025 150)"
+      })),
+
+      totalLabel: this.fmt(total),
+      payLabel: this.state.paid ? "ЗАЧИСЛЯЕМ НА АККАУНТ…" : nickOk ? "Оплатить " + this.fmt(total) + " ₽" : "Введите ник",
+      pay: () => { if (nickOk) { this.setState({ paid: true }); setTimeout(() => this.setState({ paid: false }), 2600); } },
+
+      topDonators: [
+        { place: "#1", nick: "xNether_Kingx", rank: "LEGEND", total: "24 700", accent: "oklch(0.8 0.16 88)", skin: "oklch(0.6 0.12 305)" },
+        { place: "#2", nick: "MilaBuilds", rank: "DELUXE", total: "18 200", accent: "oklch(0.72 0.03 150)", skin: "oklch(0.72 0.11 20)" },
+        { place: "#3", nick: "Redstone_Papa", rank: "DELUXE", total: "12 450", accent: "oklch(0.6 0.09 60)", skin: "oklch(0.55 0.09 220)" },
+        { place: "#4", nick: "TNT_Sasha", rank: "PREMIUM", total: "8 990", accent: "oklch(0.42 0.02 150)", skin: "oklch(0.66 0.13 145)" },
+        { place: "#5", nick: "CreeperGirl", rank: "PREMIUM", total: "7 300", accent: "oklch(0.42 0.02 150)", skin: "oklch(0.7 0.16 145)" }
+      ],
+
+      faq: [
+        { q: "Как быстро приходит покупка?", a: "Автоматически, в среднем за 30 секунд. Если вы онлайн — привилегия применится сразу, иначе при следующем входе." },
+        { q: "Что если ошибся в нике?", a: "Напишите в Discord с чеком об оплате — перенесём покупку на верный аккаунт в течение суток." },
+        { q: "Привилегия навсегда?", a: "Да, VIP, PREMIUM, DELUXE и LEGEND выдаются бессрочно и сохраняются при обновлениях карты." },
+        { q: "Можно повысить ранг с доплатой?", a: "Да. При покупке следующего ранга стоимость текущего вычитается автоматически." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
